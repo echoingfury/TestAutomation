@@ -1,0 +1,11 @@
+# Playwright project
+playwright/node_modules/
+playwright/.env
+playwright/playwright-report/
+playwright/test-results/
+playwright/blob-report/
+playwright/playwright/.cache/
+
+# Local environment
+.env
+.DS_Store

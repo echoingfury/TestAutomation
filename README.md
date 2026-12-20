@@ -1,2 +1,14 @@
 # TestAutomation
-Test automation practice &amp; projects
+
+Test automation practice and projects in one repository.
+
+| Project | Folder | Framework | Target |
+| --- | --- | --- | --- |
+| Playwright | [`playwright/`](playwright/) | Playwright Test, TypeScript | Site not chosen yet |
+| Selenium | not started | Selenium, Python | Site not chosen yet |
+
+The previous demo targets and test-plan documents were removed. Replacement sites have not been chosen.
+
+The Playwright folder keeps the local TypeScript setup: install, lint, typecheck, and a local smoke test that does not depend on an external site.
+
+See [`playwright/README.md`](playwright/README.md) for local setup in VS Code and Cursor.
