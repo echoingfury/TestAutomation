@@ -1,16 +1,8 @@
-# nopCommerce Playwright project
+# Playwright project
 
-Playwright Test project in TypeScript for the public nopCommerce demos:
+Playwright Test project in TypeScript.
 
-- Storefront: `https://demo.nopcommerce.com/`
-- Admin: `https://admin-demo.nopcommerce.com/`
-
-This folder is the framework scaffold. The current suite is a single smoke test that opens the storefront home. The 94 Ready nopCommerce cases are **not** automated. Batch 1 has not been approved.
-
-Design documents:
-
-- [`docs/functional-test-plan.md`](../docs/functional-test-plan.md)
-- [`docs/nopcommerce-test-cases.md`](../docs/nopcommerce-test-cases.md)
+The previous nopCommerce target and test-plan documents were removed. A replacement site has not been chosen. The current suite is a local smoke test that opens an in-memory page, so install, lint, typecheck, and CI can still run.
 
 There is no database in this project.
 
@@ -33,7 +25,7 @@ npm install
 npx playwright install chromium
 ```
 
-4. Optional: copy [`.env.example`](.env.example) values if you need to override the demo URLs or the public admin login (`admin@yourstore.com` / `admin`). `.env` stays gitignored.
+4. After a replacement site is chosen, set `BASE_URL` in `.env`. `.env` stays gitignored.
 
 ### Run from the editor
 
@@ -44,7 +36,7 @@ After the extension is installed, open the Testing view, select the `chromium` p
 From `playwright/`:
 
 ```bash
-# Full suite (currently the smoke test)
+# Full suite (currently the local smoke test)
 npm test
 
 # Same smoke test, headed Chromium
@@ -58,14 +50,13 @@ npm run lint
 npm run typecheck
 ```
 
-`npm run test:batch` is a placeholder. It exits without running cases because Batch 1 has not been approved.
+`npm run test:batch` is a placeholder. It exits without running cases because no replacement site or approved batch exists yet.
 
 ## Configuration
 
 [`playwright.config.ts`](playwright.config.ts) sets:
 
-- Storefront `baseURL` from `STOREFRONT_BASE_URL` (default `https://demo.nopcommerce.com/`)
-- Admin URL from `ADMIN_BASE_URL` (default `https://admin-demo.nopcommerce.com/`)
+- Optional `baseURL` from `BASE_URL` after a site is chosen
 - Chromium for local runs
 - Retries off locally (`retries: 0`; CI uses one retry)
 - Trace and screenshot on failure
@@ -73,8 +64,4 @@ npm run typecheck
 
 ## CI
 
-GitHub Actions workflow [`.github/workflows/playwright.yml`](../.github/workflows/playwright.yml) runs on pull requests and nightly. It installs Node and Playwright Chromium, then lints, typechecks, and runs the smoke suite. The HTML report and traces are uploaded as artifacts.
-
-## Cloudflare
-
-The storefront and admin hosts can show a Cloudflare “Verify you are human” check. If the smoke test stops on “Just a moment...” or HTTP 403, complete the check in a normal browser if it appears, then rerun. Headless automation on some networks may stay on that challenge.
+GitHub Actions workflow [`.github/workflows/playwright.yml`](../.github/workflows/playwright.yml) runs on pull requests and nightly. It installs Node and Playwright Chromium, then lints, typechecks, and runs the local smoke suite. The HTML report and traces are uploaded as artifacts.

@@ -1,8 +1,8 @@
 {
-  "name": "nopcommerce-playwright",
+  "name": "playwright-typescript",
   "version": "0.1.0",
   "private": true,
-  "description": "Playwright TypeScript project for the nopCommerce live store demo",
+  "description": "Playwright TypeScript project scaffold",
   "type": "module",
   "engines": {
     "node": ">=20"

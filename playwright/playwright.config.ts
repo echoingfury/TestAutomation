@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { adminBaseUrl, storefrontBaseUrl } from "./src/env.js";
+import { baseUrl } from "./src/env.js";
 
 const isCI = Boolean(process.env.CI);
 
@@ -13,15 +13,14 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: storefrontBaseUrl,
+    ...(baseUrl ? { baseURL: baseUrl } : {}),
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "off",
     navigationTimeout: 30_000,
   },
   metadata: {
-    storefrontBaseUrl,
-    adminBaseUrl,
+    baseUrl: baseUrl || "unset",
   },
   projects: [
     {
