@@ -1,0 +1,30 @@
+{
+  "name": "nopcommerce-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright TypeScript project for the nopCommerce live store demo",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:batch": "node scripts/batch-placeholder.mjs",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
