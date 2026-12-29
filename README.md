@@ -14,3 +14,5 @@ The Playwright folder keeps the local TypeScript setup: install, lint, typecheck
 The preferred way to run the Playwright smoke test is from Cursor: install the recommended **Playwright Test for VS Code** extension, then use the Testing sidebar. The Playwright working directory is `playwright/`. Terminal commands are the secondary path.
 
 See [`playwright/README.md`](playwright/README.md) for Cursor Testing sidebar steps and the terminal commands.
+
+SauceDemo Playwright tests follow [`docs/playwright-test-authoring.md`](docs/playwright-test-authoring.md). Cursor rules and agent skills in `.cursor/` apply that contract when tests are written or edited.

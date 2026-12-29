@@ -78,3 +78,7 @@ npm run typecheck
 ## CI
 
 GitHub Actions workflow [`.github/workflows/playwright.yml`](../.github/workflows/playwright.yml) runs on pull requests and nightly. It installs Node and Playwright Chromium, then lints, typechecks, and runs the local smoke suite. The HTML report and traces are uploaded as artifacts.
+
+## Authoring SauceDemo tests
+
+Write SauceDemo specs, page objects, and case-ID traces as described in [`docs/playwright-test-authoring.md`](../docs/playwright-test-authoring.md). Prefer running those tests from the Cursor Testing sidebar. Leave the editor run setup unchanged when adding a test.
