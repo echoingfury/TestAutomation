@@ -19,6 +19,10 @@ export class LoginPage {
     await this.page.goto("/");
   }
 
+  async fillUsername(username: string): Promise<void> {
+    await this.username.fill(username);
+  }
+
   async fillPassword(password: string): Promise<void> {
     await this.password.fill(password);
   }
