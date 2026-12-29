@@ -6,17 +6,20 @@ The previous nopCommerce target and test-plan documents were removed. A replacem
 
 There is no database in this project.
 
+The preferred way to run these tests is from Cursor, using Playwright Test in the Testing sidebar. Terminal commands remain available as a secondary path.
+
 ## Prerequisites
 
 - Node.js 20 or later
 - npm
 - Git
+- Cursor, with the editor open
 
-## Local setup (VS Code and Cursor)
+## Local setup
 
-1. Clone the repository and open the **repository root** in VS Code or Cursor.
-2. Install the **Playwright Test for VS Code** extension (`ms-playwright.playwright`). The same extension works in Cursor. This folder recommends it in [`.vscode/extensions.json`](.vscode/extensions.json).
-3. In a terminal:
+1. Clone the repository and open the **repository root** in Cursor.
+2. Install the recommended **Playwright Test for VS Code** extension (`ms-playwright.playwright`). Cursor prompts for it from [`.vscode/extensions.json`](../.vscode/extensions.json). The same recommendation is in [`playwright/.vscode/extensions.json`](.vscode/extensions.json) if you open the `playwright/` folder instead.
+3. In a terminal, use `playwright/` as the working directory:
 
 ```bash
 cd playwright
@@ -27,13 +30,23 @@ npx playwright install chromium
 
 4. After a replacement site is chosen, set `BASE_URL` in `.env`. `.env` stays gitignored.
 
-### Run from the editor
+The Playwright Test project lives in `playwright/`. Install, browser download, and terminal runs all use that folder as the working directory. The config file is [`playwright.config.ts`](playwright.config.ts).
 
-After the extension is installed, open the Testing view, select the `chromium` project, and run `tests/smoke.spec.ts`. Use the extension’s **Show trace viewer** action on a failed run.
+## Run from Cursor
 
-### Run from the terminal
+This is the preferred run path. Playwright Test is the runner.
 
-From `playwright/`:
+1. Finish the local setup above so `playwright/node_modules` and Chromium are installed.
+2. Open the Testing sidebar (the flask icon in the activity bar).
+3. In the Playwright section of that sidebar, select the `chromium` project.
+4. Run `tests/smoke.spec.ts`, or the test **local Playwright smoke page opens**. You can also use the play button beside the test in the editor.
+5. A failed run can be inspected with **Show Trace Viewer** in the Playwright sidebar.
+
+If the Testing sidebar does not list the smoke test, reload the Cursor window after the extension and `npm install` are in place. Opening the `playwright/` folder as the workspace is the other supported layout; the working directory is then already `playwright/`.
+
+## Run from the terminal
+
+Secondary path. From `playwright/`:
 
 ```bash
 # Full suite (currently the local smoke test)
