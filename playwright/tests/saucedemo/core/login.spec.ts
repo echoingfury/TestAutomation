@@ -1,0 +1,23 @@
+import { expect, test } from "@playwright/test";
+import { loginErrors } from "../../../src/data/saucedemo.js";
+import { LoginPage } from "../../../src/pages/login.page.js";
+
+test(
+  "SD-CORE-001 Empty login shows username required",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-001" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-LOGIN
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await expect(loginPage.username).toBeVisible();
+    await loginPage.submit();
+
+    await expect(loginPage.error).toHaveText(loginErrors.usernameRequired);
+    await expect(page).not.toHaveURL(/inventory\.html/);
+    await expect(page.getByText("Products", { exact: true })).toHaveCount(0);
+  },
+);
