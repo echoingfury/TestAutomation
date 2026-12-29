@@ -21,11 +21,13 @@ Write a test only from an approved case. Do not invent IDs, expected results, or
 | --- | --- |
 | SauceDemo functional test plan | Scope, named areas (`SD-LOGIN`, `SD-CART`, …), recorded fixtures, and suite designations |
 | Approved Smoke cases | The seven named Smoke steps, recorded baseline totals, copy contract, and result classification |
+| Approved Core cases | `docs/saucedemo-core-test-cases.md`: independent Core cases `SD-CORE-001` through `SD-CORE-036` |
+| Approved Extended cases | `docs/saucedemo-extended-test-cases.md`: independent Extended cases `SD-EXTENDED-001` through `SD-EXTENDED-012` |
 | This document | How those cases become Playwright Test code |
 
-Until those case documents live in this repository, use the approved copies supplied with the task. When they are added to the repo, keep the same IDs and expected results.
+Until a case document lives in this repository, use the approved copy supplied with the task. When it is added to the repo, keep the same IDs and expected results.
 
-A later Core or Extended case uses the same authoring rules. Only the approved Smoke cases exist today.
+Core and Extended cases use the same authoring rules as Smoke. Automate a case only when a task asks for it.
 
 ## 2. Project layout
 
@@ -77,9 +79,9 @@ Approved case IDs use this pattern:
 SD-<SUITE>-<NNN>
 ```
 
-Examples: `SD-SMOKE-001`, `SD-SMOKE-007`.
+Examples: `SD-SMOKE-001`, `SD-SMOKE-007`, `SD-CORE-001`, `SD-EXTENDED-001`.
 
-Later suites keep the same pattern, for example `SD-CORE-001` or `SD-EXTENDED-001`, once those cases are approved. Do not mint an ID that is not in an approved case document.
+Do not mint an ID that is not in an approved case document.
 
 Each case also names a test area, such as `SD-LOGIN` or `SD-CHECKOUT`. The area is a trace field. It is not a substitute for the case ID.
 
@@ -139,7 +141,7 @@ Every SauceDemo test traces to an approved case. Put the ID in all of these plac
 3. A tag for the suite, such as `{ tag: "@smoke" }`.
 4. A short comment that names the linked test area, such as `SD-LOGIN`.
 
-Example for one independent Core case, after that case is approved:
+Example for one independent Core case:
 
 ```ts
 import { expect, test } from "@playwright/test";
@@ -315,7 +317,7 @@ The site did not publish a tax rule. Do not compute tax from an assumed percenta
 
 Reading a displayed total and comparing it with itself is not a check. Do not scrape the item total, tax, or total and then expect the same locator to equal the scraped value.
 
-Other recorded fixtures in the functional test plan, such as Onesie or Backpack plus Onesie, stay unused until an approved case names them.
+Other recorded fixtures named in the approved Core cases, such as Onesie or Backpack plus Onesie, use those case baselines. Do not invent a tax for a combination that no approved case records.
 
 ## 10. Blocked runs and site access
 
