@@ -1,0 +1,55 @@
+---
+description: Authoring rules for SauceDemo Playwright Test specs, page objects, case IDs, totals, and run path. Use when writing or editing Playwright tests in this repo.
+globs: playwright/tests/**/*.ts,playwright/src/**/*.ts,docs/playwright-test-authoring.md
+alwaysApply: false
+---
+
+# Playwright test authoring
+
+Follow `docs/playwright-test-authoring.md` when writing or editing SauceDemo Playwright tests.
+
+## Scope
+
+- Playwright project: TypeScript, Playwright Test, Chromium, viewport 1440 × 900.
+- Target: SauceDemo, `https://www.saucedemo.com/`.
+- Selenium is later work in Python and pytest. Do not add Selenium files here.
+- Automate only approved cases. Do not invent case IDs or expected results.
+
+## Structure and names
+
+- Specs live under `playwright/tests/`. SauceDemo specs live under `playwright/tests/saucedemo/`.
+- Page objects live under `playwright/src/pages/` as `<page>.page.ts` with a `SomethingPage` class.
+- Fixture data and recorded totals live in `playwright/src/data/saucedemo.ts`.
+- `playwright/tests/smoke.spec.ts` is the local scaffold check. It has no SauceDemo case ID.
+- A case ID looks like `SD-SMOKE-001`. Put that ID in the test title or `test.step` title, in a `{ type: "case" }` annotation, and in a suite tag such as `@smoke`.
+
+## Page objects
+
+- Page objects hold locators and shopper actions. Specs hold case IDs and assertions.
+- Prefer role, label, placeholder, and text locators. Use `data-test` when those are missing or ambiguous.
+- Do not hide expected shopper results, recorded totals, or tax math inside a page object.
+
+## Context and isolation
+
+- Start SauceDemo tests in a fresh Chromium context at 1440 × 900.
+- Close the browser context after every run, including failed and blocked runs. Prefer the Playwright Test `page` fixture, which already does this.
+- If a test creates a context itself, close it in `finally`.
+- Logout does not clear the cart. Use a fresh context for a clean cart. Use **Reset App State** only when a case or tester explicitly chooses that setup.
+- Independent cases do not share cart state or a browser context.
+
+## Assertions
+
+- Use web-first `expect` assertions and Playwright auto-waiting.
+- Compare money values with the approved recorded baseline. For the Smoke Backpack fixture that baseline is item total `$29.99`, tax `$2.40`, total `$32.39`.
+- Reading a displayed total and comparing it with itself is not a check. Do not compute tax from an assumed percentage.
+
+## Site access
+
+- If SauceDemo is unavailable, or a Cloudflare challenge, captcha, or unexpected banner blocks the login page, treat the run as blocked.
+- Do not add Cloudflare bypass, stealth plugins, spoofed fingerprints, captcha solvers, or a changed user agent to evade a challenge.
+
+## Running
+
+- Playwright Test is the runner.
+- Prefer running from the Cursor IDE Testing sidebar with the Playwright Test extension.
+- Leave the Cursor IDE run setup unchanged when writing or editing tests.

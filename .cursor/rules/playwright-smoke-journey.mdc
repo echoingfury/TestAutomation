@@ -1,0 +1,49 @@
+---
+description: Rules for the SauceDemo Smoke journey. Use when writing or editing the Smoke spec or its seven named steps SD-SMOKE-001 through SD-SMOKE-007.
+globs: playwright/tests/saucedemo/smoke.spec.ts,playwright/tests/saucedemo/**/*.ts
+alwaysApply: false
+---
+
+# SauceDemo Smoke journey
+
+Smoke is one fail-fast end-to-end journey with seven named steps. The IDs `SD-SMOKE-001` through `SD-SMOKE-007` are checkpoints of that journey. They are not seven independent tests.
+
+Read the approved Smoke cases before editing this journey. Follow `docs/playwright-test-authoring.md`.
+
+## Required shape
+
+- One Playwright test in `playwright/tests/saucedemo/smoke.spec.ts`.
+- Seven `test.step` blocks, in case order, each titled with its step ID and the approved step name.
+- Fresh Chromium context at 1440 × 900 at the start.
+- Close the browser context after every run, including failed and blocked runs.
+- `standard_user` / `secret_sauce`, Sauce Labs Backpack, checkout values `Jane`, `Doe`, `11000`.
+
+Step order:
+
+1. `SD-SMOKE-001` Successful standard_user login
+2. `SD-SMOKE-002` Add one product from the inventory
+3. `SD-SMOKE-003` Cart shows exactly one Backpack
+4. `SD-SMOKE-004` Valid checkout information opens the overview
+5. `SD-SMOKE-005` Overview shows one Backpack and the approved baseline totals
+6. `SD-SMOKE-006` Finish shows the order confirmation
+7. `SD-SMOKE-007` Cart is empty after the completed order
+
+## Fail-fast
+
+- If a step fails or is blocked, later steps are not run.
+- Let the failed assertion stop the test. Do not catch it and continue the purchase path.
+- Do not split the journey into seven independent tests.
+- Do not use `test.describe.serial` as a substitute for the one-journey model.
+
+## Step results
+
+- `SD-SMOKE-001` needs the inventory URL, the Products heading, and Backpack **Add to cart**. A URL alone is not enough.
+- Cart and overview must contain exactly one Backpack line, quantity `1`, unit price `$29.99`.
+- `SD-SMOKE-005` compares item total, tax, and total with the recorded baseline `$29.99`, `$2.40`, `$32.39`.
+- Smoke copy is exact: `SauceCard #31337`, `Free Pony Express Delivery!`, and `Your order has been dispatched, and will arrive just as fast as the pony can get there!`.
+- `SD-SMOKE-007` checks the emptied cart itself, then **Back Home**, **Add to cart**, no cart count, and no cart lines.
+- Empty-cart checkout, problem accounts, and whitespace-only checkout fields are outside Smoke.
+
+## Do not automate unless asked
+
+Do not add or rewrite the Smoke journey unless the task asks to automate the approved Smoke cases.
