@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   sauceDemoPassword,
   sauceLabsBackpack,
+  sauceLabsBikeLight,
   sauceLabsOnesie,
   standardUser,
 } from "../../../src/data/saucedemo.js";
@@ -49,5 +50,43 @@ test(
 
     await expect(cartPage.continueShoppingButton).toBeVisible();
     await expect(cartPage.checkoutButton).toBeVisible();
+  },
+);
+
+test(
+  "SD-CORE-017 Remove one cart line keeps the other",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-017" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CART
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+    const cartPage = new CartPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(headerPage.cartBadge).toHaveCount(0);
+
+    await inventoryPage.addProductByName(sauceLabsBackpack.name);
+    await inventoryPage.addProductByName(sauceLabsBikeLight.name);
+    await inventoryPage.addProductByName(sauceLabsOnesie.name);
+    await expect(headerPage.cartBadge).toHaveText("3");
+
+    await headerPage.openCart();
+    await expect(page).toHaveURL(/\/cart\.html$/);
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.items).toHaveCount(3);
+
+    await cartPage.removeProductByName(sauceLabsBikeLight.name);
+
+    await expect(cartPage.itemByName(sauceLabsBikeLight.name)).toHaveCount(0);
+    await expect(cartPage.itemByName(sauceLabsBackpack.name)).toHaveCount(1);
+    await expect(cartPage.itemByName(sauceLabsOnesie.name)).toHaveCount(1);
+    await expect(cartPage.items).toHaveCount(2);
+    await expect(headerPage.cartBadge).toHaveText("2");
   },
 );
