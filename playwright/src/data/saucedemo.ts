@@ -18,6 +18,7 @@ export const inventorySort = {
   nameAscending: "Name (A to Z)",
   nameDescending: "Name (Z to A)",
   priceLowToHigh: "Price (low to high)",
+  priceHighToLow: "Price (high to low)",
 } as const;
 
 export const standardProducts = [
@@ -66,4 +67,13 @@ export const priceLowToHighOrder = [
   "Test.allTheThings() T-Shirt (Red)",
   "Sauce Labs Backpack",
   "Sauce Labs Fleece Jacket",
+] as const;
+
+export const priceHighToLowOrder = [
+  "Sauce Labs Fleece Jacket",
+  "Sauce Labs Backpack",
+  "Sauce Labs Bolt T-Shirt",
+  "Test.allTheThings() T-Shirt (Red)",
+  "Sauce Labs Bike Light",
+  "Sauce Labs Onesie",
 ] as const;
