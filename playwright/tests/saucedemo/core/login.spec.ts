@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
+  lockedOutUser,
   loginErrors,
   sauceDemoPassword,
   standardUser,
@@ -109,5 +110,27 @@ test(
 
     await expect(loginPage.error).toHaveText(loginErrors.credentialsMismatch);
     await expect(page).not.toHaveURL(/inventory\.html/);
+  },
+);
+
+test(
+  "SD-CORE-006 locked_out_user cannot log in",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-006" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-LOGIN
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await expect(loginPage.username).toBeVisible();
+    await loginPage.fillUsername(lockedOutUser);
+    await loginPage.fillPassword(sauceDemoPassword);
+    await loginPage.submit();
+
+    await expect(loginPage.error).toHaveText(loginErrors.lockedOut);
+    await expect(page).not.toHaveURL(/inventory\.html/);
+    await expect(page.getByText("Products", { exact: true })).toHaveCount(0);
   },
 );
