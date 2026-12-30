@@ -38,4 +38,8 @@ export class CartPage {
   removeButton(item: Locator): Locator {
     return item.getByRole("button", { name: "Remove" });
   }
+
+  async removeProductByName(name: string): Promise<void> {
+    await this.removeButton(this.itemByName(name)).click();
+  }
 }
