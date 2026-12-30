@@ -6,6 +6,7 @@ export class InventoryPage {
   readonly sort: Locator;
   readonly items: Locator;
   readonly itemNames: Locator;
+  readonly itemPrices: Locator;
   readonly cartBadge: Locator;
 
   constructor(page: Page) {
@@ -14,6 +15,7 @@ export class InventoryPage {
     this.sort = page.locator('[data-test="product-sort-container"]');
     this.items = page.locator('[data-test="inventory-item"]');
     this.itemNames = page.locator('[data-test="inventory-item-name"]');
+    this.itemPrices = page.locator('[data-test="inventory-item-price"]');
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
   }
 
