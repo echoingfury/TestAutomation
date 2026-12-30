@@ -67,6 +67,7 @@ export const standardProducts = [
 ] as const;
 
 export const sauceLabsBackpack = standardProducts[0];
+export const sauceLabsOnesie = standardProducts[4];
 
 export const priceLowToHighOrder = [
   "Sauce Labs Onesie",
