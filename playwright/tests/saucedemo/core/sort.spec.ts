@@ -30,3 +30,26 @@ test(
     );
   },
 );
+
+test(
+  "SD-CORE-009 Sort Name (Z to A)",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-009" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-SORT
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.selectSort(inventorySort.nameDescending);
+
+    await expect(inventoryPage.itemNames).toHaveText(
+      [...standardProducts].reverse().map((product) => product.name),
+    );
+  },
+);
