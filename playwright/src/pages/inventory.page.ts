@@ -42,4 +42,8 @@ export class InventoryPage {
   async openProductByName(name: string): Promise<void> {
     await this.itemNames.getByText(name, { exact: true }).click();
   }
+
+  async openProductByImage(name: string): Promise<void> {
+    await this.page.getByRole("img", { name, exact: true }).click();
+  }
 }
