@@ -90,3 +90,46 @@ test(
     await expect(headerPage.cartBadge).toHaveText("2");
   },
 );
+
+test(
+  "SD-CORE-018 Continue Shopping returns to the inventory and keeps the cart",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-018" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CART
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+    const cartPage = new CartPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(headerPage.cartBadge).toHaveCount(0);
+
+    await inventoryPage.addProductByName(sauceLabsBackpack.name);
+    await inventoryPage.addProductByName(sauceLabsOnesie.name);
+    await headerPage.openCart();
+    await expect(page).toHaveURL(/\/cart\.html$/);
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.itemByName(sauceLabsBackpack.name)).toHaveCount(1);
+    await expect(cartPage.itemByName(sauceLabsOnesie.name)).toHaveCount(1);
+
+    await cartPage.continueShopping();
+
+    await expect(page).toHaveURL(/\/inventory\.html$/);
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(headerPage.cartBadge).toHaveText("2");
+    await expect(
+      inventoryPage.removeButton(inventoryPage.itemByName(sauceLabsBackpack.name)),
+    ).toBeVisible();
+    await expect(
+      inventoryPage.removeButton(inventoryPage.itemByName(sauceLabsOnesie.name)),
+    ).toBeVisible();
+    await expect(
+      inventoryPage.addToCart(inventoryPage.itemByName(sauceLabsBikeLight.name)),
+    ).toBeVisible();
+  },
+);
