@@ -38,4 +38,8 @@ export class InventoryPage {
   addToCart(item: Locator): Locator {
     return item.getByRole("button", { name: "Add to cart" });
   }
+
+  async openProductByName(name: string): Promise<void> {
+    await this.itemNames.getByText(name, { exact: true }).click();
+  }
 }
