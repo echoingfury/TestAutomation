@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { loginErrors, sauceDemoPassword } from "../../../src/data/saucedemo.js";
+import {
+  loginErrors,
+  sauceDemoPassword,
+  standardUser,
+} from "../../../src/data/saucedemo.js";
 import { LoginPage } from "../../../src/pages/login.page.js";
 
 test(
@@ -39,6 +43,27 @@ test(
     await loginPage.submit();
 
     await expect(loginPage.error).toHaveText(loginErrors.usernameRequired);
+    await expect(page).not.toHaveURL(/inventory\.html/);
+  },
+);
+
+test(
+  "SD-CORE-003 Username only shows password required",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-003" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-LOGIN
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await expect(loginPage.username).toBeVisible();
+    await loginPage.fillUsername(standardUser);
+    await expect(loginPage.password).toHaveValue("");
+    await loginPage.submit();
+
+    await expect(loginPage.error).toHaveText(loginErrors.passwordRequired);
     await expect(page).not.toHaveURL(/inventory\.html/);
   },
 );
