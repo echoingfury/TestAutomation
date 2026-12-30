@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   inventorySort,
+  priceLowToHighOrder,
   sauceDemoPassword,
   standardProducts,
   standardUser,
@@ -50,6 +51,39 @@ test(
 
     await expect(inventoryPage.itemNames).toHaveText(
       [...standardProducts].reverse().map((product) => product.name),
+    );
+  },
+);
+
+test(
+  "SD-CORE-010 Sort Price (low to high)",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-010" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-SORT
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const expectedProducts = priceLowToHighOrder.map((name) => {
+      const product = standardProducts.find((item) => item.name === name);
+      if (!product) {
+        throw new Error(`Missing standard product fixture: ${name}`);
+      }
+      return product;
+    });
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.selectSort(inventorySort.priceLowToHigh);
+
+    await expect(inventoryPage.itemNames).toHaveText(
+      expectedProducts.map((product) => product.name),
+    );
+    await expect(inventoryPage.itemPrices).toHaveText(
+      expectedProducts.map((product) => product.price),
     );
   },
 );

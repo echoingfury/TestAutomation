@@ -17,6 +17,7 @@ export const loginErrors = {
 export const inventorySort = {
   nameAscending: "Name (A to Z)",
   nameDescending: "Name (Z to A)",
+  priceLowToHigh: "Price (low to high)",
 } as const;
 
 export const standardProducts = [
@@ -56,4 +57,13 @@ export const standardProducts = [
       "This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.",
     price: "$15.99",
   },
+] as const;
+
+export const priceLowToHighOrder = [
+  "Sauce Labs Onesie",
+  "Sauce Labs Bike Light",
+  "Sauce Labs Bolt T-Shirt",
+  "Test.allTheThings() T-Shirt (Red)",
+  "Sauce Labs Backpack",
+  "Sauce Labs Fleece Jacket",
 ] as const;
