@@ -16,6 +16,7 @@ export const loginErrors = {
 
 export const inventorySort = {
   nameAscending: "Name (A to Z)",
+  nameDescending: "Name (Z to A)",
 } as const;
 
 export const standardProducts = [
