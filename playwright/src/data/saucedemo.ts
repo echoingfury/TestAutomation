@@ -1,6 +1,7 @@
 export const sauceDemoUrl = "https://www.saucedemo.com/";
 
 export const standardUser = "standard_user";
+export const unknownUser = "not_a_user";
 export const sauceDemoPassword = "secret_sauce";
 export const wrongPassword = "wrong_password";
 
