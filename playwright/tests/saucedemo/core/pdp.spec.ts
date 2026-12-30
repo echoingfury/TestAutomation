@@ -110,3 +110,34 @@ test(
     await expect(headerPage.cartBadge).toHaveCount(0);
   },
 );
+
+test(
+  "SD-CORE-015 Back to products returns to the inventory",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-015" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-PDP
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const productDetailsPage = new ProductDetailsPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.openProductByName(sauceLabsBackpack.name);
+    await expect(page).toHaveURL(
+      new RegExp(`${sauceLabsBackpack.detailsUrl.replace("?", "\\?")}$`),
+    );
+    await expect(productDetailsPage.backToProductsButton).toBeVisible();
+    await expect(productDetailsPage.name).toHaveText(sauceLabsBackpack.name);
+
+    await productDetailsPage.backToProducts();
+
+    await expect(page).toHaveURL(/\/inventory\.html$/);
+    await expect(inventoryPage.heading).toBeVisible();
+    await expect(inventoryPage.heading).toHaveText("Products");
+  },
+);
