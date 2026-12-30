@@ -3,6 +3,7 @@ import {
   loginErrors,
   sauceDemoPassword,
   standardUser,
+  wrongPassword,
 } from "../../../src/data/saucedemo.js";
 import { LoginPage } from "../../../src/pages/login.page.js";
 
@@ -64,6 +65,27 @@ test(
     await loginPage.submit();
 
     await expect(loginPage.error).toHaveText(loginErrors.passwordRequired);
+    await expect(page).not.toHaveURL(/inventory\.html/);
+  },
+);
+
+test(
+  "SD-CORE-004 Wrong password is refused",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-004" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-LOGIN
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await expect(loginPage.username).toBeVisible();
+    await loginPage.fillUsername(standardUser);
+    await loginPage.fillPassword(wrongPassword);
+    await loginPage.submit();
+
+    await expect(loginPage.error).toHaveText(loginErrors.credentialsMismatch);
     await expect(page).not.toHaveURL(/inventory\.html/);
   },
 );
