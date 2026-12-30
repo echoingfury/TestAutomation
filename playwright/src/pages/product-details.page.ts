@@ -6,6 +6,7 @@ export class ProductDetailsPage {
   readonly description: Locator;
   readonly price: Locator;
   readonly addToCartButton: Locator;
+  readonly removeButton: Locator;
   readonly backToProductsButton: Locator;
 
   constructor(page: Page) {
@@ -22,6 +23,15 @@ export class ProductDetailsPage {
     this.addToCartButton = detailsPage.getByRole("button", {
       name: "Add to cart",
     });
+    this.removeButton = detailsPage.getByRole("button", { name: "Remove" });
+  }
+
+  async addToCart(): Promise<void> {
+    await this.addToCartButton.click();
+  }
+
+  async removeFromCart(): Promise<void> {
+    await this.removeButton.click();
   }
 
   async backToProducts(): Promise<void> {
