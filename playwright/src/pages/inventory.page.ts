@@ -5,6 +5,7 @@ export class InventoryPage {
   readonly heading: Locator;
   readonly sort: Locator;
   readonly items: Locator;
+  readonly itemNames: Locator;
   readonly cartBadge: Locator;
 
   constructor(page: Page) {
@@ -12,7 +13,12 @@ export class InventoryPage {
     this.heading = page.locator('[data-test="title"]');
     this.sort = page.locator('[data-test="product-sort-container"]');
     this.items = page.locator('[data-test="inventory-item"]');
+    this.itemNames = page.locator('[data-test="inventory-item-name"]');
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+  }
+
+  async selectSort(label: string): Promise<void> {
+    await this.sort.selectOption({ label });
   }
 
   itemName(item: Locator): Locator {
