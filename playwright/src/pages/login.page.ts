@@ -30,4 +30,10 @@ export class LoginPage {
   async submit(): Promise<void> {
     await this.loginButton.click();
   }
+
+  async login(username: string, password: string): Promise<void> {
+    await this.fillUsername(username);
+    await this.fillPassword(password);
+    await this.submit();
+  }
 }
