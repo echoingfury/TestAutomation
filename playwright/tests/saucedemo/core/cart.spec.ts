@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+import {
+  sauceDemoPassword,
+  sauceLabsBackpack,
+  sauceLabsOnesie,
+  standardUser,
+} from "../../../src/data/saucedemo.js";
+import { CartPage } from "../../../src/pages/cart.page.js";
+import { HeaderPage } from "../../../src/pages/header.page.js";
+import { InventoryPage } from "../../../src/pages/inventory.page.js";
+import { LoginPage } from "../../../src/pages/login.page.js";
+
+test(
+  "SD-CORE-016 Cart shows two added products",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-016" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CART
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+    const cartPage = new CartPage(page);
+    const expectedProducts = [sauceLabsBackpack, sauceLabsOnesie];
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(headerPage.cartBadge).toHaveCount(0);
+
+    await inventoryPage.addProductByName(sauceLabsBackpack.name);
+    await inventoryPage.addProductByName(sauceLabsOnesie.name);
+    await headerPage.openCart();
+
+    await expect(page).toHaveURL(/\/cart\.html$/);
+    await expect(headerPage.cartBadge).toHaveText("2");
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.items).toHaveCount(expectedProducts.length);
+
+    for (const product of expectedProducts) {
+      const line = cartPage.itemByName(product.name);
+      await expect(line).toHaveCount(1);
+      await expect(cartPage.itemQuantity(line)).toHaveText("1");
+      await expect(cartPage.itemDescription(line)).toHaveText(product.description);
+      await expect(cartPage.itemPrice(line)).toHaveText(product.price);
+      await expect(cartPage.removeButton(line)).toBeVisible();
+    }
+
+    await expect(cartPage.continueShoppingButton).toBeVisible();
+    await expect(cartPage.checkoutButton).toBeVisible();
+  },
+);

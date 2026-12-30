@@ -39,6 +39,16 @@ export class InventoryPage {
     return item.getByRole("button", { name: "Add to cart" });
   }
 
+  itemByName(name: string): Locator {
+    return this.items.filter({
+      has: this.page.getByText(name, { exact: true }),
+    });
+  }
+
+  async addProductByName(name: string): Promise<void> {
+    await this.addToCart(this.itemByName(name)).click();
+  }
+
   async openProductByName(name: string): Promise<void> {
     await this.itemNames.getByText(name, { exact: true }).click();
   }
