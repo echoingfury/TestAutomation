@@ -42,4 +42,8 @@ export class CartPage {
   async removeProductByName(name: string): Promise<void> {
     await this.removeButton(this.itemByName(name)).click();
   }
+
+  async continueShopping(): Promise<void> {
+    await this.continueShoppingButton.click();
+  }
 }

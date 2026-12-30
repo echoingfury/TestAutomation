@@ -39,6 +39,10 @@ export class InventoryPage {
     return item.getByRole("button", { name: "Add to cart" });
   }
 
+  removeButton(item: Locator): Locator {
+    return item.getByRole("button", { name: "Remove" });
+  }
+
   itemByName(name: string): Locator {
     return this.items.filter({
       has: this.page.getByText(name, { exact: true }),
