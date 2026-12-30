@@ -31,11 +31,11 @@ test(
       await expect(page).toHaveURL(
         new RegExp(`${product.detailsUrl.replace("?", "\\?")}$`),
       );
+      await expect(productDetailsPage.backToProductsButton).toBeVisible();
       await expect(productDetailsPage.name).toHaveText(product.name);
       await expect(productDetailsPage.description).toHaveText(product.description);
       await expect(productDetailsPage.price).toHaveText(product.price);
       await expect(productDetailsPage.addToCartButton).toBeVisible();
-      await expect(productDetailsPage.backToProductsButton).toBeVisible();
 
       await productDetailsPage.backToProducts();
     }

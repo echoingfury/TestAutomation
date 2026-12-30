@@ -10,12 +10,17 @@ export class ProductDetailsPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.name = page.locator('[data-test="inventory-item-name"]');
-    this.description = page.locator('[data-test="inventory-item-desc"]');
-    this.price = page.locator('[data-test="inventory-item-price"]');
-    this.addToCartButton = page.getByRole("button", { name: "Add to cart" });
     this.backToProductsButton = page.getByRole("button", {
       name: "Back to products",
+    });
+    const detailsPage = page.locator("body").filter({
+      has: this.backToProductsButton,
+    });
+    this.name = detailsPage.locator('[data-test="inventory-item-name"]');
+    this.description = detailsPage.locator('[data-test="inventory-item-desc"]');
+    this.price = detailsPage.locator('[data-test="inventory-item-price"]');
+    this.addToCartButton = detailsPage.getByRole("button", {
+      name: "Add to cart",
     });
   }
 
