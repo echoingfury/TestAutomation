@@ -6,6 +6,10 @@ export const lockedOutUser = "locked_out_user";
 export const sauceDemoPassword = "secret_sauce";
 export const wrongPassword = "wrong_password";
 
+export const checkoutErrors = {
+  firstNameRequired: "Error: First Name is required",
+} as const;
+
 export const loginErrors = {
   usernameRequired: "Epic sadface: Username is required",
   passwordRequired: "Epic sadface: Password is required",
