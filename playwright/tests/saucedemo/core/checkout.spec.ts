@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   checkoutErrors,
+  checkoutShopper,
   sauceDemoPassword,
   sauceLabsBackpack,
   standardUser,
@@ -50,6 +51,48 @@ test(
     );
     await expect(checkoutInformationPage.error).toHaveText(
       checkoutErrors.firstNameRequired,
+    );
+  },
+);
+
+test(
+  "SD-CORE-021 Checkout requires Last Name",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-021" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CHECKOUT
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+    const cartPage = new CartPage(page);
+    const checkoutInformationPage = new CheckoutInformationPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.addProductByName(sauceLabsBackpack.name);
+    await headerPage.openCart();
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.itemByName(sauceLabsBackpack.name)).toHaveCount(1);
+
+    await cartPage.checkout();
+    await expect(page).toHaveURL(/\/checkout-step-one\.html$/);
+    await expect(checkoutInformationPage.heading).toHaveText(
+      "Checkout: Your Information",
+    );
+
+    await checkoutInformationPage.fillFirstName(checkoutShopper.firstName);
+    await checkoutInformationPage.continue();
+
+    await expect(page).toHaveURL(/\/checkout-step-one\.html$/);
+    await expect(checkoutInformationPage.heading).toHaveText(
+      "Checkout: Your Information",
+    );
+    await expect(checkoutInformationPage.error).toHaveText(
+      checkoutErrors.lastNameRequired,
     );
   },
 );

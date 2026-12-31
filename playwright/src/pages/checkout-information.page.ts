@@ -19,6 +19,10 @@ export class CheckoutInformationPage {
     this.error = page.locator('[data-test="error"]');
   }
 
+  async fillFirstName(firstName: string): Promise<void> {
+    await this.firstName.fill(firstName);
+  }
+
   async continue(): Promise<void> {
     await this.continueButton.click();
   }
