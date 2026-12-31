@@ -133,3 +133,31 @@ test(
     ).toBeVisible();
   },
 );
+
+test(
+  "SD-CORE-019 Empty cart still offers Continue Shopping and Checkout",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-019" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CART
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+    const cartPage = new CartPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(headerPage.cartBadge).toHaveCount(0);
+
+    await headerPage.openCart();
+
+    await expect(page).toHaveURL(/\/cart\.html$/);
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.items).toHaveCount(0);
+    await expect(cartPage.continueShoppingButton).toBeVisible();
+    await expect(cartPage.checkoutButton).toBeVisible();
+  },
+);
