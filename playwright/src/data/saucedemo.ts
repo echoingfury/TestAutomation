@@ -9,6 +9,7 @@ export const wrongPassword = "wrong_password";
 export const checkoutShopper = {
   firstName: "Jane",
   lastName: "Doe",
+  postalCode: "11000",
 } as const;
 
 export const checkoutErrors = {
