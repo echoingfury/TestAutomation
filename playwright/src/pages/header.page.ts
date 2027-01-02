@@ -44,4 +44,8 @@ export class HeaderPage {
   async clickResetAppState(): Promise<void> {
     await this.resetAppState.click();
   }
+
+  async clickLogout(): Promise<void> {
+    await this.logout.click();
+  }
 }
