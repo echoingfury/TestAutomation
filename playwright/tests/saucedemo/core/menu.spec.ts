@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   sauceDemoPassword,
+  sauceDemoUrl,
   sauceLabsBackpack,
   sauceLabsOnesie,
   sauceLabsUrl,
@@ -169,5 +170,29 @@ test(
     await expect(
       inventoryPage.addToCart(inventoryPage.itemByName(sauceLabsOnesie.name)),
     ).toBeVisible();
+  },
+);
+
+test(
+  "SD-CORE-033 Logout returns to the login page",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-033" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-MENU
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await headerPage.openMenu();
+    await headerPage.clickLogout();
+
+    await expect(page).toHaveURL(sauceDemoUrl);
+    await expect(loginPage.loginButton).toBeVisible();
   },
 );
