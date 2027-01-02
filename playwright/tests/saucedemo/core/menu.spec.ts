@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   sauceDemoPassword,
   sauceLabsBackpack,
+  sauceLabsUrl,
   standardUser,
 } from "../../../src/data/saucedemo.js";
 import { CartPage } from "../../../src/pages/cart.page.js";
@@ -101,5 +102,27 @@ test(
       ),
     ).toBeVisible();
     await expect(headerPage.cartBadge).toHaveText("1");
+  },
+);
+
+test(
+  "SD-CORE-031 About points at the Sauce Labs site",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-031" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-MENU
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await headerPage.openMenu();
+    await expect(headerPage.about).toBeVisible();
+    await expect(headerPage.about).toHaveAttribute("href", sauceLabsUrl);
   },
 );

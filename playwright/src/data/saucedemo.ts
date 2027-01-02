@@ -1,4 +1,5 @@
 export const sauceDemoUrl = "https://www.saucedemo.com/";
+export const sauceLabsUrl = "https://saucelabs.com/";
 
 export const standardUser = "standard_user";
 export const unknownUser = "not_a_user";
