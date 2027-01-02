@@ -29,6 +29,10 @@ export class CheckoutInformationPage {
     await this.lastName.fill(lastName);
   }
 
+  async fillPostalCode(postalCode: string): Promise<void> {
+    await this.postalCode.fill(postalCode);
+  }
+
   async continue(): Promise<void> {
     await this.continueButton.click();
   }
