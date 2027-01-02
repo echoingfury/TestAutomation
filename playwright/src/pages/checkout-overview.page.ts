@@ -29,6 +29,10 @@ export class CheckoutOverviewPage {
     });
   }
 
+  itemPrice(item: Locator): Locator {
+    return item.locator('[data-test="inventory-item-price"]');
+  }
+
   async cancel(): Promise<void> {
     await this.cancelButton.click();
   }
