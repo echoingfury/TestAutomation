@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   backpackOnesieTotals,
+  bikeLightTotals,
   checkoutCopy,
   onesieTotals,
   checkoutErrors,
@@ -371,6 +372,64 @@ test(
     await expect(checkoutOverviewPage.tax).toHaveText(`Tax: ${onesieTotals.tax}`);
     await expect(checkoutOverviewPage.total).toHaveText(
       `Total: ${onesieTotals.total}`,
+    );
+  },
+);
+
+test(
+  "SD-CORE-027 Overview totals for Bike Light match the recorded baseline",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-027" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CHECKOUT
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const cartPage = new CartPage(page);
+    const headerPage = new HeaderPage(page);
+    const checkoutInformationPage = new CheckoutInformationPage(page);
+    const checkoutOverviewPage = new CheckoutOverviewPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.addProductByName(sauceLabsBikeLight.name);
+    await headerPage.openCart();
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.itemByName(sauceLabsBikeLight.name)).toHaveCount(1);
+    await expect(cartPage.items).toHaveCount(1);
+
+    await cartPage.checkout();
+    await expect(page).toHaveURL(/\/checkout-step-one\.html$/);
+    await expect(checkoutInformationPage.heading).toHaveText(
+      "Checkout: Your Information",
+    );
+
+    await checkoutInformationPage.fillFirstName(checkoutShopper.firstName);
+    await checkoutInformationPage.fillLastName(checkoutShopper.lastName);
+    await checkoutInformationPage.fillPostalCode(checkoutShopper.postalCode);
+    await checkoutInformationPage.continue();
+
+    await expect(page).toHaveURL(/\/checkout-step-two\.html$/);
+    await expect(checkoutOverviewPage.heading).toHaveText("Checkout: Overview");
+    await expect(checkoutOverviewPage.items).toHaveCount(1);
+    const bikeLightLine = checkoutOverviewPage.itemByName(
+      sauceLabsBikeLight.name,
+    );
+    await expect(bikeLightLine).toHaveCount(1);
+    await expect(checkoutOverviewPage.itemPrice(bikeLightLine)).toHaveText(
+      sauceLabsBikeLight.price,
+    );
+    await expect(checkoutOverviewPage.itemTotal).toHaveText(
+      `Item total: ${bikeLightTotals.itemTotal}`,
+    );
+    await expect(checkoutOverviewPage.tax).toHaveText(
+      `Tax: ${bikeLightTotals.tax}`,
+    );
+    await expect(checkoutOverviewPage.total).toHaveText(
+      `Total: ${bikeLightTotals.total}`,
     );
   },
 );

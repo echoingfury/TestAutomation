@@ -35,6 +35,12 @@ export const onesieTotals = {
   total: "$8.63",
 } as const;
 
+export const bikeLightTotals = {
+  itemTotal: "$9.99",
+  tax: "$0.80",
+  total: "$10.79",
+} as const;
+
 export const loginErrors = {
   usernameRequired: "Epic sadface: Username is required",
   passwordRequired: "Epic sadface: Password is required",
