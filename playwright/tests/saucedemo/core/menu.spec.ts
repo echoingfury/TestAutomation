@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   sauceDemoPassword,
   sauceLabsBackpack,
+  sauceLabsOnesie,
   sauceLabsUrl,
   standardUser,
 } from "../../../src/data/saucedemo.js";
@@ -124,5 +125,49 @@ test(
     await headerPage.openMenu();
     await expect(headerPage.about).toBeVisible();
     await expect(headerPage.about).toHaveAttribute("href", sauceLabsUrl);
+  },
+);
+
+test(
+  "SD-CORE-032 Reset App State clears the cart",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-032" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-MENU
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+    const cartPage = new CartPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.addProductByName(sauceLabsBackpack.name);
+    await inventoryPage.addProductByName(sauceLabsOnesie.name);
+    await expect(headerPage.cartBadge).toHaveText("2");
+
+    await headerPage.openMenu();
+    await headerPage.clickResetAppState();
+    await headerPage.closeMenu();
+
+    await expect(headerPage.cartBadge).toHaveCount(0);
+
+    await headerPage.openCart();
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.items).toHaveCount(0);
+
+    await cartPage.continueShopping();
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await inventoryPage.reload();
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(
+      inventoryPage.addToCart(inventoryPage.itemByName(sauceLabsBackpack.name)),
+    ).toBeVisible();
+    await expect(
+      inventoryPage.addToCart(inventoryPage.itemByName(sauceLabsOnesie.name)),
+    ).toBeVisible();
   },
 );
