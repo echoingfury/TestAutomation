@@ -10,6 +10,7 @@ export class HeaderPage {
   readonly about: Locator;
   readonly logout: Locator;
   readonly resetAppState: Locator;
+  readonly closeMenuButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,6 +22,7 @@ export class HeaderPage {
     this.about = page.getByRole("link", { name: "About" });
     this.logout = page.getByRole("button", { name: "Logout" });
     this.resetAppState = page.getByRole("button", { name: "Reset App State" });
+    this.closeMenuButton = page.getByRole("button", { name: "Close Menu" });
   }
 
   async openCart(): Promise<void> {
@@ -33,5 +35,9 @@ export class HeaderPage {
 
   async openAllItems(): Promise<void> {
     await this.allItems.click();
+  }
+
+  async closeMenu(): Promise<void> {
+    await this.closeMenuButton.click();
   }
 }

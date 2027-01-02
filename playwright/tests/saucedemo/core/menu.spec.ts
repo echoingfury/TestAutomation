@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { sauceDemoPassword, standardUser } from "../../../src/data/saucedemo.js";
+import {
+  sauceDemoPassword,
+  sauceLabsBackpack,
+  standardUser,
+} from "../../../src/data/saucedemo.js";
 import { CartPage } from "../../../src/pages/cart.page.js";
 import { HeaderPage } from "../../../src/pages/header.page.js";
 import { InventoryPage } from "../../../src/pages/inventory.page.js";
@@ -58,5 +62,44 @@ test(
     await expect(page).toHaveURL(/\/inventory\.html$/);
     await expect(inventoryPage.heading).toBeVisible();
     await expect(inventoryPage.heading).toHaveText("Products");
+  },
+);
+
+test(
+  "SD-CORE-030 Close Menu dismisses the menu",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-030" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-MENU
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const headerPage = new HeaderPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await headerPage.openMenu();
+    await expect(headerPage.allItems).toBeVisible();
+    await expect(headerPage.closeMenuButton).toBeVisible();
+
+    await headerPage.closeMenu();
+
+    await expect(headerPage.closeMenuButton).toBeHidden();
+    await expect(headerPage.allItems).toBeHidden();
+    await expect(inventoryPage.heading).toHaveText("Products");
+    await expect(
+      inventoryPage.addToCart(inventoryPage.itemByName(sauceLabsBackpack.name)),
+    ).toBeVisible();
+
+    await inventoryPage.addProductByName(sauceLabsBackpack.name);
+    await expect(
+      inventoryPage.removeButton(
+        inventoryPage.itemByName(sauceLabsBackpack.name),
+      ),
+    ).toBeVisible();
+    await expect(headerPage.cartBadge).toHaveText("1");
   },
 );
