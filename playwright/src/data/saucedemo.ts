@@ -6,8 +6,13 @@ export const lockedOutUser = "locked_out_user";
 export const sauceDemoPassword = "secret_sauce";
 export const wrongPassword = "wrong_password";
 
+export const checkoutShopper = {
+  firstName: "Jane",
+} as const;
+
 export const checkoutErrors = {
   firstNameRequired: "Error: First Name is required",
+  lastNameRequired: "Error: Last Name is required",
 } as const;
 
 export const loginErrors = {
