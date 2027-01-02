@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   backpackOnesieTotals,
   checkoutCopy,
+  onesieTotals,
   checkoutErrors,
   checkoutShopper,
   sauceDemoPassword,
@@ -316,6 +317,60 @@ test(
     );
     await expect(checkoutOverviewPage.total).toHaveText(
       `Total: ${backpackOnesieTotals.total}`,
+    );
+  },
+);
+
+test(
+  "SD-CORE-026 Overview totals for Onesie match the recorded baseline",
+  {
+    tag: "@core",
+    annotation: { type: "case", description: "SD-CORE-026" },
+  },
+  async ({ page }) => {
+    // Linked test area: SD-CHECKOUT
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+    const cartPage = new CartPage(page);
+    const headerPage = new HeaderPage(page);
+    const checkoutInformationPage = new CheckoutInformationPage(page);
+    const checkoutOverviewPage = new CheckoutOverviewPage(page);
+
+    await loginPage.open();
+    await loginPage.login(standardUser, sauceDemoPassword);
+    await expect(inventoryPage.heading).toHaveText("Products");
+
+    await inventoryPage.addProductByName(sauceLabsOnesie.name);
+    await headerPage.openCart();
+    await expect(cartPage.heading).toHaveText("Your Cart");
+    await expect(cartPage.itemByName(sauceLabsOnesie.name)).toHaveCount(1);
+    await expect(cartPage.items).toHaveCount(1);
+
+    await cartPage.checkout();
+    await expect(page).toHaveURL(/\/checkout-step-one\.html$/);
+    await expect(checkoutInformationPage.heading).toHaveText(
+      "Checkout: Your Information",
+    );
+
+    await checkoutInformationPage.fillFirstName(checkoutShopper.firstName);
+    await checkoutInformationPage.fillLastName(checkoutShopper.lastName);
+    await checkoutInformationPage.fillPostalCode(checkoutShopper.postalCode);
+    await checkoutInformationPage.continue();
+
+    await expect(page).toHaveURL(/\/checkout-step-two\.html$/);
+    await expect(checkoutOverviewPage.heading).toHaveText("Checkout: Overview");
+    await expect(checkoutOverviewPage.items).toHaveCount(1);
+    const onesieLine = checkoutOverviewPage.itemByName(sauceLabsOnesie.name);
+    await expect(onesieLine).toHaveCount(1);
+    await expect(checkoutOverviewPage.itemPrice(onesieLine)).toHaveText(
+      sauceLabsOnesie.price,
+    );
+    await expect(checkoutOverviewPage.itemTotal).toHaveText(
+      `Item total: ${onesieTotals.itemTotal}`,
+    );
+    await expect(checkoutOverviewPage.tax).toHaveText(`Tax: ${onesieTotals.tax}`);
+    await expect(checkoutOverviewPage.total).toHaveText(
+      `Total: ${onesieTotals.total}`,
     );
   },
 );
