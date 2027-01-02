@@ -30,4 +30,8 @@ export class HeaderPage {
   async openMenu(): Promise<void> {
     await this.openMenuButton.click();
   }
+
+  async openAllItems(): Promise<void> {
+    await this.allItems.click();
+  }
 }
