@@ -7,6 +7,7 @@ export class CheckoutInformationPage {
   readonly lastName: Locator;
   readonly postalCode: Locator;
   readonly continueButton: Locator;
+  readonly cancelButton: Locator;
   readonly error: Locator;
 
   constructor(page: Page) {
@@ -16,6 +17,7 @@ export class CheckoutInformationPage {
     this.lastName = page.getByPlaceholder("Last Name");
     this.postalCode = page.getByPlaceholder("Zip/Postal Code");
     this.continueButton = page.getByRole("button", { name: "Continue" });
+    this.cancelButton = page.getByRole("button", { name: "Cancel" });
     this.error = page.locator('[data-test="error"]');
   }
 
@@ -29,5 +31,9 @@ export class CheckoutInformationPage {
 
   async continue(): Promise<void> {
     await this.continueButton.click();
+  }
+
+  async cancel(): Promise<void> {
+    await this.cancelButton.click();
   }
 }
