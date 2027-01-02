@@ -23,6 +23,10 @@ export class CheckoutInformationPage {
     await this.firstName.fill(firstName);
   }
 
+  async fillLastName(lastName: string): Promise<void> {
+    await this.lastName.fill(lastName);
+  }
+
   async continue(): Promise<void> {
     await this.continueButton.click();
   }

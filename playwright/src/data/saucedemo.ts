@@ -8,11 +8,13 @@ export const wrongPassword = "wrong_password";
 
 export const checkoutShopper = {
   firstName: "Jane",
+  lastName: "Doe",
 } as const;
 
 export const checkoutErrors = {
   firstNameRequired: "Error: First Name is required",
   lastNameRequired: "Error: Last Name is required",
+  postalCodeRequired: "Error: Postal Code is required",
 } as const;
 
 export const loginErrors = {
