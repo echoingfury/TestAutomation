@@ -40,4 +40,8 @@ export class HeaderPage {
   async closeMenu(): Promise<void> {
     await this.closeMenuButton.click();
   }
+
+  async clickResetAppState(): Promise<void> {
+    await this.resetAppState.click();
+  }
 }

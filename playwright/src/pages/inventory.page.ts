@@ -60,4 +60,8 @@ export class InventoryPage {
   async openProductByImage(name: string): Promise<void> {
     await this.page.getByRole("img", { name, exact: true }).click();
   }
+
+  async reload(): Promise<void> {
+    await this.page.reload();
+  }
 }
