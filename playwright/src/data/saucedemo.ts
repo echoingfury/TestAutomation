@@ -18,6 +18,17 @@ export const checkoutErrors = {
   postalCodeRequired: "Error: Postal Code is required",
 } as const;
 
+export const checkoutCopy = {
+  payment: "SauceCard #31337",
+  shipping: "Free Pony Express Delivery!",
+} as const;
+
+export const backpackOnesieTotals = {
+  itemTotal: "$37.98",
+  tax: "$3.04",
+  total: "$41.02",
+} as const;
+
 export const loginErrors = {
   usernameRequired: "Epic sadface: Username is required",
   passwordRequired: "Epic sadface: Password is required",
